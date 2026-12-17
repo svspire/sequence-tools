@@ -38,6 +38,10 @@
   (:use :cl)
   
   (:export
+   #:AS-LIST
+   #:AS-VECTOR
    #:MAP-SEQ
    #:MAPC-SEQ
+   #:SAPPEND
+   #:SUM
    ))

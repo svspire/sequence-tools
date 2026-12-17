@@ -40,7 +40,33 @@
 ;;;   with (loop ... collect ...)
 
 (defmethod map-seq (fn (seq sequence) &rest other-sequences)
+  "Like mapcar but it also works with vector inputs and returns a vector
+   in that case. This is slightly less general than #'map because
+   this assumes the desired output type is that of the first sequence."
   (apply #'map (type-of seq) fn seq other-sequences))
 
 (defmethod mapc-seq (fn (seq sequence) &rest other-sequences)
+  "Like mapc but this works with any kind of sequence accepted by #'map"
   (apply #'map nil fn seq other-sequences))
+
+(defmethod sappend ((seq sequence) &rest other-sequences)
+  "Like append but it works on general sequences. Output type
+   is that of first sequence."
+  (apply #'concatenate (type-of seq) sequence other-sequences))
+
+(defmethod as-list ((list list))
+  list)
+
+(defmethod as-list ((vec vector))
+  (coerce vec 'list))
+
+(defmethod as-vector ((list list))
+  (coerce list 'vector))
+
+(defmethod as-vector ((vec vector))
+  vec)
+
+(defmethod sum ((seq sequence) &rest rest)
+  "A bit of syntactic sugar over calling #'reduce directly when all you want is a sum"
+  (apply #'reduce #'+ seq :initial-value 0 rest))
+
