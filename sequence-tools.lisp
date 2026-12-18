@@ -52,7 +52,7 @@
 (defmethod sappend ((seq sequence) &rest other-sequences)
   "Like append but it works on general sequences. Output type
    is that of first sequence."
-  (apply #'concatenate (type-of seq) sequence other-sequences))
+  (apply #'concatenate (type-of seq) seq other-sequences))
 
 (defmethod as-list ((list list))
   list)
